@@ -1,0 +1,1076 @@
+/* ==========================================================
+   Portfolio Fabian Meixner – Stylesheet
+   Aufbau: 1. Variablen  2. Grundlagen  3. Bausteine
+           4. Abschnitte (von oben nach unten)  5. Responsiv
+   ========================================================== */
+
+/* ---------- 0. Schriften (lokal im Ordner fonts/, keine Verbindung zu Google) ----------
+   Gleiche Schriften wie vorher über Google Fonts, Lizenzen liegen in fonts/LICENSE-*.txt */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/bricolage-grotesque-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Yellowtail';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/yellowtail-latin-400-normal.woff2') format('woff2');
+}
+
+/* ---------- 1. Variablen (Farben & Schriften) ---------- */
+:root {
+  /* Farben laut DESIGN.md – nicht ändern */
+  --bg: #F4EDE2;             /* Seitenhintergrund */
+  --surface: #FBF6EE;        /* Karten/Flächen */
+  --ink: #2A1A16;            /* Text & Rahmen */
+  --muted: #5A4A44;          /* gedämpfter Text */
+  --accent: #5F7F9A;         /* Akzent Script/Labels */
+  --accent-soft: #8FA8BC;    /* Akzent dekorativ */
+  --accent-on-dark: #A9C1D3; /* Akzent hell auf Dunkel */
+  --tile-blue: #9CCBF2;      /* Kachel Blau */
+  --sand: #E4D6C3;           /* Sand */
+  --sand-dark: #B9A68F;      /* gestrichelte Rahmen, inaktive Punkte */
+  --sand-mid: #C9B9A6;       /* Sand mittel */
+
+  /* Schriften */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-head: 'Bricolage Grotesque', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-script: 'Yellowtail', cursive;
+
+  /* Wiederkehrende Werte */
+  --border: 3px solid var(--ink);
+  --shadow: 0 6px 0 rgba(42, 26, 22, .12);
+}
+
+/* ---------- 2. Grundlagen ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Klicks auf Anker-Links (#about, #cv …) scrollen sanft statt zu springen */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Wer reduzierte Bewegung eingestellt hat, bekommt weiterhin den direkten Sprung */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Zentrierter Inhaltsbereich: max. 1200px, seitlich 40px */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ---------- 3. Bausteine (wiederverwendbar) ---------- */
+
+/* Buttons in Pillenform */
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.btn--dark {            /* gefüllt, dunkel */
+  padding: 14px 28px;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.btn--outline {         /* nur Rahmen */
+  padding: 12px 26px;
+  border: 2px solid var(--ink);
+}
+
+/* Kleine Kapseln, z. B. für Technologien im Slider */
+.chip {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+/* Handschrift-Label, z. B. "project 1", "technologie" */
+.script {
+  font-family: var(--font-script);
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* Kursives Label, z. B. "über mich", "kontakt" */
+.serif-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(34px, 7vw, 44px);
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* Große Überschriften */
+.heading {
+  font-family: var(--font-head);
+  font-weight: 800;
+}
+
+/* Bild-Platzhalter (bis echte Bilder geliefert werden) */
+.placeholder-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--sand);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Icon-Kachel (Intro und Skills) */
+.tile {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  border: var(--border);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);                    /* Strichfarbe der Icons */
+  box-shadow: 0 5px 0 rgba(42, 26, 22, .12);
+}
+
+.tile--lg {                             /* größere Kachel im Intro */
+  width: 104px;
+  height: 104px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+/* Hintergrundfarben der Kacheln */
+.tile--blue    { background: var(--tile-blue); }
+.tile--surface { background: var(--surface); }
+.tile--sand    { background: var(--sand); }
+.tile--accent  { background: var(--accent-soft); }
+.tile--dark    { background: var(--ink); color: var(--surface); }
+
+.tile-label {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---------- 4. Abschnitte ---------- */
+
+/* Navigation */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0;
+}
+
+.logo {
+  font-family: var(--font-script);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.logo:hover {
+  color: var(--ink);    /* Logo ändert beim Hover die Farbe nicht */
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.site-nav a {
+  padding: 10px 0;
+}
+
+.site-nav .btn {
+  padding: 12px 24px;
+  font-weight: 500;
+}
+
+/* Zweispaltiges Layout (Text links, Bild rechts), bricht auf dem Handy um */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.split__text {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.split__media {
+  flex: 0 1 440px;
+}
+
+/* Intro */
+.intro {
+  padding: 40px 0 72px;
+}
+
+.intro__script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(40px, 9vw, 64px);
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: -0.28em;   /* überlappt leicht mit dem Namen */
+  position: relative;
+}
+
+.intro h1 {
+  font-size: clamp(56px, 13vw, 96px);
+  line-height: .95;
+  letter-spacing: -3px;
+  margin: 0 0 28px;
+}
+
+.intro__lead {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.intro__slogan {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 0 32px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Kachel-Gruppe rechts im Intro: frei positioniert */
+.tech-cluster {
+  position: relative;
+  width: 440px;
+  height: 380px;
+}
+
+.tech {
+  position: absolute;
+  width: 104px;
+  text-align: center;
+}
+
+.tech__img {             /* Logo-Bild statt Kachel */
+  display: block;         /* verhindert kleine Lücke unter dem Bild */
+  /* gleicher Schatten wie bei den großen Kacheln; drop-shadow folgt der Form des Logos */
+  filter: drop-shadow(0 6px 0 rgba(42, 26, 22, .12));
+}
+
+.tech .tile-label {
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: -60px;     /* Beschriftung darf breiter als das Icon sein */
+  margin-right: -60px;    /* und bleibt trotzdem mittig darunter */
+}
+
+/* Position jeder einzelnen Kachel */
+.tech--1 { left: 0;     top: 30px; }
+.tech--2 { left: 168px; top: 0; }
+.tech--3 { left: 330px; top: 40px; }
+.tech--4 { left: 40px;  top: 210px; }
+.tech--5 { left: 226px; top: 230px; }
+
+/* Projekt-Slider */
+#projekte {
+  padding-bottom: 72px;   /* Abstand zum Lebenslauf */
+}
+
+.slider {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px;
+  padding: 56px;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 28px;
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+.slide__label {
+  font-size: 44px;
+}
+
+.slide h2 {
+  font-size: clamp(36px, 10vw, 80px);
+  line-height: .98;
+  letter-spacing: -2px;
+  margin: 8px 0 24px;
+  overflow-wrap: break-word;   /* lange Wörter brechen auf kleinen Bildschirmen um */
+}
+
+.slide__text {
+  font-size: 20px;
+  max-width: 480px;
+  margin: 0 0 24px;
+}
+
+.slide__media {
+  display: flex;
+  justify-content: center;
+}
+
+/* Handy-Rahmen für App-Screenshots */
+.phone {
+  width: 230px;
+  height: 440px;
+  padding: 24px;
+  border: var(--border);
+  border-radius: 38px;
+}
+
+/* Browser-Fenster für Web-Screenshots */
+.browser {
+  flex: 0 1 440px;
+  width: 440px;
+  max-width: 100%;
+  border: var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.browser__bar {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: var(--border);
+}
+
+.browser__bar span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.browser__bar span:nth-child(1) { background: var(--ink); }
+.browser__bar span:nth-child(2) { background: var(--accent-soft); }
+.browser__bar span:nth-child(3) { background: var(--sand-mid); }
+
+.browser__screen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+/* Slider-Steuerung (Punkte, Zähler, Pfeile) */
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 44px;            /* große Klickfläche */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot-i {                  /* der sichtbare Punkt */
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sand-dark);
+  transition: width .2s;
+}
+
+.dot.active .dot-i {      /* aktiver Punkt wird zur Pille */
+  width: 28px;
+  background: var(--ink);
+}
+
+.slider-counter {
+  margin-left: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.slider-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);       /* Strichfarbe des Pfeils */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow--dark {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Über mich */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+  padding: 0 0 112px;   /* Abstand nach oben kommt vom Intro */
+}
+
+.about__photo {
+  flex: 0 1 360px;
+  width: 360px;
+  max-width: 100%;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border: var(--border);
+  border-radius: 26px;
+  background: var(--sand);       /* scheint durch den transparenten Hintergrund */
+  object-fit: cover;             /* Bild füllt den Rahmen ohne Verzerrung */
+  object-position: center top;   /* oben ausrichten, damit der Kopf nicht abgeschnitten wird */
+}
+
+.about__text {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.about h2 {
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin: 8px 0 20px;
+}
+
+.about p {
+  font-size: 19px;
+  max-width: 620px;
+  margin: 0 0 16px;
+}
+
+.about .about__subhead {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 620px;
+  font-size: 18px;
+}
+
+.bullet {
+  display: flex;
+  gap: 12px;
+}
+
+.bullet::before {          /* runder Aufzählungspunkt */
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  margin: 9px 6px 0;
+}
+
+/* Lebenslauf */
+.cv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding: 24px 0 96px;
+}
+
+.cv__column {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.cv h3 {
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+
+.cv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 16px;
+}
+
+.cv-entry__date,
+.cv-entry__place {
+  color: var(--muted);
+}
+
+.cv-entry__title {
+  font-weight: 600;
+}
+
+/* Skills */
+.skills {
+  padding-bottom: 104px;
+}
+
+.skills__label {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.card {
+  padding: 48px;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 28px;
+}
+
+.card h2 {
+  font-size: clamp(44px, 10vw, 80px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 0 0 36px;
+}
+
+.skill-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  margin-bottom: 36px;
+}
+
+.skill-block {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.skill-block__title {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.skill-block__text {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.skill-group {
+  margin-top: 44px;
+}
+
+.skill-group h3 {
+  font-size: 24px;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 24px;
+}
+
+.skill {
+  flex: 0 0 150px;
+  text-align: center;
+}
+
+.skill__img {             /* Logo-Bild statt Kachel */
+  display: block;
+  margin: 0 auto;         /* mittig über der Beschriftung */
+  /* gleicher Schatten wie bei den Kacheln; drop-shadow folgt den runden Ecken des Logos */
+  filter: drop-shadow(0 5px 0 rgba(42, 26, 22, .12));
+}
+
+/* Kontakt */
+.contact {
+  padding: 72px 56px;
+  margin-bottom: 56px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 28px;
+}
+
+.contact .serif-label {
+  color: var(--accent-on-dark);
+}
+
+.contact h2 {
+  font-size: clamp(40px, 9vw, 64px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 8px 0 28px;
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.btn--light {
+  padding: 14px 28px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn--light:hover {        /* wie im Mockup: Farbe bleibt beim Hover */
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.contact__email {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 0 0 48px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.site-footer nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-footer a,
+.site-footer a:hover {
+  color: var(--muted);
+}
+
+/* Rechtliche Unterseiten (Impressum, Datenschutz) */
+.legal {
+  max-width: 760px;
+  padding: 40px 0 96px;
+}
+
+.legal h1 {
+  font-size: clamp(44px, 10vw, 72px);
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 8px 0 40px;
+  hyphens: auto;
+}
+
+.legal h2 {
+  font-size: 22px;
+  margin: 40px 0 12px;
+}
+
+.legal h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+.legal p,
+.legal ul {
+  margin: 0 0 16px;
+}
+
+.legal ul {
+  padding-left: 22px;
+}
+
+.legal a {
+  text-decoration: underline;
+}
+
+/* "Projekt ansehen" ist ein <button>: Browser-Standardrahmen und -schrift entfernen */
+button.btn {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Projekt-Galerie im Overlay */
+.gallery-modal {
+  /* Platz, den Kopf, Pfeile, Innenabstand und Rand zusammen brauchen.
+     Der Screenshot bekommt die restliche Bildschirmhöhe, so passt alles ohne Scrollen. */
+  --gallery-chrome: 150px;
+  width: min(1040px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;                /* im Overlay wird nie gescrollt */
+  padding: 40px;
+  border: var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Zwei Spalten: links Titel und Pfeile, rechts der Screenshot über die volle Höhe */
+.gallery-modal[open] {
+  display: grid;
+  /* minmax(0, …): keine Spalte darf wegen ihres Inhalts in die andere hineinwachsen */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-areas:
+    "head  track"
+    "nav   track";
+  grid-template-rows: 1fr auto;
+  column-gap: 40px;
+}
+
+.gallery-modal .gallery-modal__head { grid-area: head; }
+.gallery-modal .gallery__track      { grid-area: track; margin-top: 24px; }   /* Abstand zum X */
+.gallery-modal .gallery__nav        { grid-area: nav; }
+
+.gallery-modal::backdrop {
+  background: rgba(42, 26, 22, .6);   /* --ink, abgedunkelt */
+}
+
+/* Seite dahinter nicht mitscrollen, solange eine Galerie offen ist */
+body:has(.gallery-modal[open]) {
+  overflow: hidden;
+}
+
+.gallery-modal__head {
+  align-self: center;
+}
+
+/* X oben rechts in der Ecke des Fensters */
+.gallery-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.gallery-modal h2 {
+  font-size: clamp(28px, 3.4vw, 44px);   /* passt in die schmale linke Spalte */
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin: 4px 0 0;
+  overflow-wrap: break-word;   /* lange Namen umbrechen statt ins Bild zu laufen */
+  hyphens: auto;
+}
+
+.gallery-modal .slide__label {
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+/* Leiste mit den Screenshots: jeder ist genau so breit wie das Fenster,
+   also ist immer nur einer zu sehen. Wischen rastet auf jedem Bild ein. */
+.gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;          /* Scrollleiste ausblenden, gesteuert wird per Pfeil */
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__item {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;   /* senkrecht mittig */
+  text-align: center;
+}
+
+/* Handy-Rahmen: Höhe richtet sich nach dem Bildschirm (höchstens 620px),
+   die Breite ergibt sich aus dem Seitenverhältnis */
+.gallery__item .phone {
+  height: min(620px, calc(100dvh - var(--gallery-chrome)));
+  width: auto;
+  aspect-ratio: 230 / 440;
+}
+
+/* Browser-Rahmen: so breit, dass Bild (4:3) plus Titelleiste (ca. 44px) in die Höhe passen */
+.gallery__item .browser {
+  flex: none;
+  width: min(640px, 100%, calc((100dvh - var(--gallery-chrome) - 44px) * 4 / 3));
+}
+
+/* Bilder füllen später den jeweiligen Rahmen */
+.gallery__item .phone img,
+.gallery__item .browser__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.gallery__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gallery__counter {
+  min-width: 48px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- 5. Responsiv ---------- */
+
+/* Laptop & Desktop: jede Sektion ist mindestens so hoch wie der Bildschirm,
+   damit die nächste Sektion nicht schon unten ins Bild ragt.
+   Der Inhalt wird darin senkrecht zentriert. */
+@media (min-width: 801px) {
+  .intro {
+    min-height: calc(100vh - 104px);   /* 104px = Höhe der Navigation */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about,
+  .cv {
+    min-height: 100vh;
+    align-content: center;   /* zentriert die umbrechenden Zeilen */
+    padding: 72px 0;
+  }
+
+  #projekte {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px 0;
+  }
+
+  .skills {
+    padding-top: 72px;
+  }
+}
+
+/* Tablets und kleinere Laptops */
+@media (max-width: 800px) {
+  .slider {
+    padding: 40px 32px;
+  }
+
+  /* Projekt-Galerie: zu schmal für zwei Spalten, also untereinander (Titel, Bild, Pfeile) */
+  .gallery-modal {
+    --gallery-chrome: 300px;
+  }
+
+  .gallery-modal[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "track"
+      "nav";
+    grid-template-rows: auto auto auto;
+    row-gap: 20px;
+  }
+
+  .gallery-modal__head {
+    padding-right: 56px;   /* Platz für das X */
+  }
+
+  .gallery-modal .gallery__track {
+    margin-top: 0;
+  }
+
+  .gallery__nav {
+    justify-content: center;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 560px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  /* Intro-Kacheln: statt freier Position einfach nebeneinander */
+  .tech-cluster {
+    position: static;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .tech {
+    position: static;
+  }
+
+  .slider {
+    min-height: 0;
+    padding: 28px 20px;
+  }
+
+  .slide__label {
+    font-size: 36px;
+  }
+
+  .slide__text {
+    font-size: 18px;
+  }
+
+  .phone {
+    width: 200px;
+    height: 380px;
+  }
+
+  .gallery-modal {
+    padding: 24px 20px;
+  }
+
+  .about {
+    gap: 40px;
+    padding-bottom: 72px;
+  }
+
+  #projekte {
+    padding-bottom: 56px;
+  }
+
+  .card {
+    padding: 32px 20px;
+  }
+
+  .skill {
+    flex-basis: 130px;
+  }
+
+  .contact {
+    padding: 48px 24px;
+  }
+}

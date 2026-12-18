@@ -1,314 +1,484 @@
 <!doctype html>
 <html lang="de">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fabian Meixner – IT Coordinator &amp; iOS Developer</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav>
-      <div class="nav-logo">FM</div>
-      <ul class="nav-links">
-        <li><a href="#about">Über mich</a></li>
-        <li><a href="#cv">Lebenslauf</a></li>
-        <li><a href="#dev-skills">Dev Skills</a></li>
-        <li><a href="#net-skills">Netzwerk &amp; Admin</a></li>
-        <li><a href="#contact">Kontakt</a></li>
-      </ul>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabian Meixner – Portfolio</title>
+
+  <!-- Eigene Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== Navigation ===== -->
+  <header class="site-header">
+    <a class="logo" href="#">Fabian Meixner</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="#about">Über mich</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#cv">Lebenslauf</a>
+      <a href="#skills">Skills</a>
+      <a class="btn btn--dark" href="#kontakt">Kontakt</a>
     </nav>
+  </header>
 
-    <!-- Hero -->
-    <section id="about">
-      <div class="hero-inner">
+  <main>
+
+    <!-- ===== Intro ===== -->
+    <section id="intro" class="intro">
+      <div class="split">
+        <div class="split__text">
+          <div class="intro__script">admin &amp; developer</div>
+          <h1 class="heading">Fabian<br>Meixner</h1>
+          <p class="intro__lead">System- und Netzwerkadministration &amp; Softwareentwicklung.</p>
+          <p class="intro__slogan">Von der IT-Infrastruktur bis zur eigenen App: Ich verbinde Wirtschaftswissen mit technischem Know-how.</p>
+          <div class="button-row">
+            <a class="btn btn--dark" href="#projekte">Projekte ansehen</a>
+            <a class="btn btn--outline" href="#cv">Lebenslauf</a>
+          </div>
+        </div>
+
+        <!-- Fünf Tech-Kacheln (eigene Symbole, keine offiziellen Logos) -->
+        <div class="split__media tech-cluster">
+          <div class="tech tech--1">
+            <!-- Swift-Logo ohne Rahmen, so groß wie eine Kachel (104 × 104 px) -->
+            <img class="tech__img" src="src/images/Swift.png" alt="" width="104" height="104">
+            <div class="tile-label">Swift</div>
+          </div>
+          <div class="tech tech--2">
+            <img class="tech__img" src="src/images/swiftui.png" alt="" width="104" height="104">
+            <div class="tile-label">SwiftUI</div>
+          </div>
+          <div class="tech tech--3">
+            <img class="tech__img" src="src/images/azure.png" alt="" width="104" height="104">
+            <div class="tile-label">Azure</div>
+          </div>
+          <div class="tech tech--4">
+            <img class="tech__img" src="src/images/claude-ai.svg" alt="" width="104" height="104">
+            <div class="tile-label">Claude</div>
+          </div>
+          <div class="tech tech--5">
+            <img class="tech__img" src="src/images/icon-software-development.svg" alt="" width="104" height="104">
+            <div class="tile-label">Softwareentwicklung</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Über mich ===== -->
+    <section id="about" class="about">
+      <div class="about__photo">
+        <img class="portrait" src="src/images/Profilbild_ohne_BG.png" alt="Porträtfoto von Fabian Meixner" width="360" height="450">
+      </div>
+      <div class="about__text">
+        <div class="serif-label">über mich</div>
+        <h2 class="heading">Von der IT-Infrastruktur bis zur eigenen App.</h2>
+        <p>Ich bin System- und Netzwerkadministrator bei Bossard Aerospace Germany GmbH und entwickle in meiner Freizeit native iOS-Apps mit Swift und SwiftUI. Neben meinem Bachelor in Internationaler Wirtschaft &amp; Management studiere ich Informatik (B.Sc.).</p>
+        <p class="about__subhead">Worin ich arbeite:</p>
+        <div class="bullets">
+          <div class="bullet"><div><strong>Softwareentwicklung</strong> – native iOS-Apps mit Swift &amp; SwiftUI und Supabase, Webseiten mit HTML, CSS und JavaScript.</div></div>
+          <div class="bullet"><div><strong>System- &amp; Netzwerkadministration</strong> – Active Directory, Windows & Linux Server, Intune und Microsoft 365.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projekt-Slider ===== -->
+    <section id="projekte" aria-label="Portfolio-Projekte">
+      <div class="slider">
+
+        <!-- Folie 1: Kita-App -->
+        <div class="slide">
+          <div class="split">
+            <div class="split__text">
+              <div class="script slide__label">project 1</div>
+              <h2 class="heading">Kita-App</h2>
+              <p class="slide__text">Eine Kita-Management-App für iOS, nativ entwickelt mit Swift und SwiftUI und mit Supabase als Backend.</p>
+              <div class="chips">
+                <span class="chip">Swift</span>
+                <span class="chip">SwiftUI</span>
+                <span class="chip">Supabase</span>
+                <span class="chip">Xcode</span>
+              </div>
+              <button type="button" class="btn btn--dark" data-gallery="gallery-kita">Projekt ansehen</button>
+            </div>
+            <div class="split__media slide__media">
+              <div class="phone placeholder-img">App-Screenshot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Folie 2: Platzhalter -->
+        <div class="slide" hidden>
+          <div class="split">
+            <div class="split__text">
+              <div class="script slide__label">project 2</div>
+              <h2 class="heading">[PROJEKTNAME]</h2>
+              <p class="slide__text">[Kurzbeschreibung des Projekts]</p>
+              <div class="chips">
+                <span class="chip">[Technologie]</span>
+                <span class="chip">[Technologie]</span>
+                <span class="chip">[Technologie]</span>
+              </div>
+              <button type="button" class="btn btn--dark" data-gallery="gallery-projekt2">Projekt ansehen</button>
+            </div>
+            <div class="browser">
+              <div class="browser__bar"><span></span><span></span><span></span></div>
+              <div class="browser__screen placeholder-img">Screenshot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Folie 3: Platzhalter -->
+        <div class="slide" hidden>
+          <div class="split">
+            <div class="split__text">
+              <div class="script slide__label">project 3</div>
+              <h2 class="heading">Familien-Manager</h2>
+              <p class="slide__text">native iOS App um den Familienalltag zu managen</p>
+              <div class="chips">
+                <span class="chip">Swift</span>
+                <span class="chip">SwiftUI</span>
+                <span class="chip">Supabase</span>
+                <span class="chip">Xcode</span>
+              </div>
+              <button type="button" class="btn btn--dark" data-gallery="gallery-familie">Projekt ansehen</button>
+            </div>
+            <div class="split__media slide__media">
+              <div class="phone placeholder-img">App-Screenshot</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider-Steuerung -->
+      <div class="slider-controls">
+        <div class="slider-dots">
+          <button type="button" class="dot" aria-label="Zu Folie 1"><span class="dot-i"></span></button>
+          <button type="button" class="dot" aria-label="Zu Folie 2"><span class="dot-i"></span></button>
+          <button type="button" class="dot" aria-label="Zu Folie 3"><span class="dot-i"></span></button>
+          <span class="slider-counter" id="counter">01 / 03</span>
+        </div>
+        <div class="slider-arrows">
+          <button type="button" class="arrow" id="prev" aria-label="Vorherige Folie">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+          </button>
+          <button type="button" class="arrow arrow--dark" id="next" aria-label="Nächste Folie">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projekt-Galerien (öffnen sich über "Projekt ansehen") =====
+         Sobald Screenshots da sind, den Platzhalter-Text im .phone bzw. .browser__screen
+         durch ein Bild ersetzen, z. B. <img src="src/images/kita-1.png" alt="Startbildschirm der Kita-App">. -->
+
+    <!-- Galerie 1: Kita-App -->
+    <dialog class="gallery-modal" id="gallery-kita" aria-labelledby="gallery-kita-title">
+      <div class="gallery-modal__head">
         <div>
-          <div class="hero-greeting">Hallo, ich bin</div>
-          <h1 class="hero-name"><span>Fabian Meixner</span></h1>
-          <p class="hero-role">IT Coordinator &amp; iOS Developer</p>
-          <p class="hero-bio">
-            Ich koordiniere und administriere alle IT-relevanten Themen bei
-            Bossard Aerospace und entwickle in meiner Freizeit gerne native
-            iOS-Apps mit Swift &amp; SwiftUI. Mit einem Hintergrund in
-            internationaler Wirtschaft & Management und einem laufenden
-            Informatikstudium verbinde ich betriebswirtschaftliches Denken mit
-            technischer Umsetzungsstärke – von Endpoint Management und
-            Systemadministration bis hin zur App-Entwicklung.
-          </p>
-          <div class="btn-group">
-            <a
-              href="https://www.linkedin.com/in/fabian-meixner/"
-              target="_blank"
-              rel="noopener"
-              class="btn btn--primary"
-            >
-              <img src="src/linkedin.png" alt="" />
-              LinkedIn Profil
-            </a>
-            <a href="#cv" class="btn btn--outline">Lebenslauf ansehen</a>
+          <div class="script slide__label">project 1</div>
+          <h2 class="heading" id="gallery-kita-title">Kita-App</h2>
+        </div>
+        <button type="button" class="arrow gallery-modal__close" aria-label="Schließen">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="gallery__track">
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 1</div>
+        </figure>
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 2</div>
+        </figure>
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 3</div>
+        </figure>
+      </div>
+      <div class="gallery__nav">
+        <button type="button" class="arrow gallery__prev" aria-label="Vorheriger Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+        </button>
+        <span class="gallery__counter" aria-live="polite"></span>
+        <button type="button" class="arrow arrow--dark gallery__next" aria-label="Nächster Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Galerie 2: Web-Projekt (Browser-Rahmen) -->
+    <dialog class="gallery-modal" id="gallery-projekt2" aria-labelledby="gallery-projekt2-title">
+      <div class="gallery-modal__head">
+        <div>
+          <div class="script slide__label">project 2</div>
+          <h2 class="heading" id="gallery-projekt2-title">[PROJEKTNAME]</h2>
+        </div>
+        <button type="button" class="arrow gallery-modal__close" aria-label="Schließen">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="gallery__track">
+        <figure class="gallery__item">
+          <div class="browser">
+            <div class="browser__bar"><span></span><span></span><span></span></div>
+            <div class="browser__screen placeholder-img">Screenshot 1</div>
+          </div>
+        </figure>
+        <figure class="gallery__item">
+          <div class="browser">
+            <div class="browser__bar"><span></span><span></span><span></span></div>
+            <div class="browser__screen placeholder-img">Screenshot 2</div>
+          </div>
+        </figure>
+      </div>
+      <div class="gallery__nav">
+        <button type="button" class="arrow gallery__prev" aria-label="Vorheriger Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+        </button>
+        <span class="gallery__counter" aria-live="polite"></span>
+        <button type="button" class="arrow arrow--dark gallery__next" aria-label="Nächster Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <!-- Galerie 3: Familien-Manager -->
+    <dialog class="gallery-modal" id="gallery-familie" aria-labelledby="gallery-familie-title">
+      <div class="gallery-modal__head">
+        <div>
+          <div class="script slide__label">project 3</div>
+          <h2 class="heading" id="gallery-familie-title">Familien-Manager</h2>
+        </div>
+        <button type="button" class="arrow gallery-modal__close" aria-label="Schließen">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="gallery__track">
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 1</div>
+        </figure>
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 2</div>
+        </figure>
+        <figure class="gallery__item">
+          <div class="phone placeholder-img">Screenshot 3</div>
+        </figure>
+      </div>
+      <div class="gallery__nav">
+        <button type="button" class="arrow gallery__prev" aria-label="Vorheriger Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+        </button>
+        <span class="gallery__counter" aria-live="polite"></span>
+        <button type="button" class="arrow arrow--dark gallery__next" aria-label="Nächster Screenshot">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ===== Lebenslauf ===== -->
+    <section id="cv" class="cv">
+      <div class="cv__column">
+        <h3 class="heading">Erfahrung</h3>
+        <div class="cv-list">
+          <div class="cv-entry">
+            <div class="cv-entry__date">Dez 2022 – heute</div>
+            <div class="cv-entry__title">System- &amp; Netzwerkadministrator sowie IT-Koordinatior</div>
+            <div class="cv-entry__place">Bossard Aerospace Germany GmbH</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">Jan 2018 – Nov 2022</div>
+            <div class="cv-entry__title">Vertriebsnnendienst &amp; Modern Workplace Ambassador</div>
+            <div class="cv-entry__place">Bossard Aerospace Germany GmbH</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">Jul – Dez 2017</div>
+            <div class="cv-entry__title">Werkstudent Market &amp; Sales</div>
+            <div class="cv-entry__place">SGS Germany GmbH</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">Apr – Aug 2016</div>
+            <div class="cv-entry__title">Praktikum Supply Management</div>
+            <div class="cv-entry__place">Airbus Defence &amp; Space</div>
           </div>
         </div>
-        <div class="avatar-wrap">
-          <div class="avatar-inner">
-            <img src="src/Profilbild_klein.JPG" alt="" />
+      </div>
+      <div class="cv__column">
+        <h3 class="heading">Ausbildung &amp Zertifizierungen</h3>
+        <div class="cv-list">
+          <div class="cv-entry">
+            <div class="cv-entry__date">seit Nov 2023</div>
+            <div class="cv-entry__title">B.Sc. Informatik</div>
+            <div class="cv-entry__place">IU Internationale Hochschule</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">2023</div>
+            <div class="cv-entry__title">Zertifikat IT-Prozessmanagement</div>
+            <div class="cv-entry__place">FH Kufstein Tirol</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">2020</div>
+            <div class="cv-entry__title">Zertifizierter Apple-Softwareentwickler</div>
+            <div class="cv-entry__place">ILS Fernlehrgang</div>
+          </div>
+          <div class="cv-entry">
+            <div class="cv-entry__date">2014 – 2017</div>
+            <div class="cv-entry__title">B.A. International Business &amp; Management</div>
+            <div class="cv-entry__place">FH Kufstein Tirol, inkl. 2 Semester Erasmus an der Estonian Business School in Tallinn, Estland</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Lebenslauf -->
-    <section id="cv">
-      <h2 class="section-title">Lebenslauf</h2>
-      <div class="cv-grid">
-        <div class="cv-col">
-          <h3>Berufserfahrung</h3>
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="skills">
+      <div class="script skills__label">technologie</div>
 
-          <div class="cv-item">
-            <div class="cv-date">Dez 2022 – Heute</div>
-            <div class="cv-role">IT Coordinator</div>
-            <div class="cv-org">Bossard Aerospace Germany GmbH</div>
-            <p class="cv-desc">
-              Koordination und Administration aller IT-relevanten Themen,
-              1st–3rd Level Support, Endpoint Management in Intune,
-              Systemadministration sowie Evaluierung und Implementierung neuer
-              Software.
-            </p>
+      <!-- Große Karte "Skill Set" -->
+      <div class="card">
+        <h2 class="heading">Skill Set</h2>
+        <div class="skill-blocks">
+          <div class="skill-block">
+            <div class="skill-block__title">Entwicklung</div>
+            <div class="skill-block__text">Native iOS-Apps mit Swift und SwiftUI, Backend mit Supabase. Webseiten mit HTML5, CSS, JavaScript und Vue.</div>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-date">Jan 2018 – Nov 2022</div>
-            <div class="cv-role">
-              Vertriebsinnendienst &amp; Modern Workplace Ambassador
-            </div>
-            <div class="cv-org">Bossard Aerospace Germany GmbH</div>
-            <p class="cv-desc">
-              Angebotskalkulation, Key Account Management, interner
-              MS-365-Support und Mitgestaltung der Digitalisierungsstrategie
-              (Modern Workplace).
-            </p>
+          <div class="skill-block">
+            <div class="skill-block__title">Netzwerk &amp; Admin</div>
+            <div class="skill-block__text">Active Directory, Windows Server 2019 und 2022, Azure, Entra ID, Microsoft 365 und Intune.</div>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-date">Jul 2017 – Dez 2017</div>
-            <div class="cv-role">Werkstudent Market &amp; Sales</div>
-            <div class="cv-org">SGS Germany GmbH</div>
-            <p class="cv-desc">
-              Unterstützung im Bereich Market &amp; Sales der Business Line
-              Transportation / Battery Test House, Kosten- und
-              Angebotskalkulation.
-            </p>
-          </div>
-
-          <div class="cv-item">
-            <div class="cv-date">Apr 2016 – Aug 2016</div>
-            <div class="cv-role">Praxissemester Supply Management</div>
-            <div class="cv-org">Airbus Defence &amp; Space</div>
-            <p class="cv-desc">
-              Mitarbeit im Projekt SATCOMBw Stufe 2, Kostenschätzung, Monitoring
-              relevanter Dokumente und Beauftragung von Instandsetzungsarbeiten.
-            </p>
+          <div class="skill-block">
+            <div class="skill-block__title">Support &amp; Anforderungen</div>
+            <div class="skill-block__text">IT-Support von 1st bis 3rd Level, Modern-Workplace-Rollouts und Requirements Engineering.</div>
           </div>
         </div>
+        <a class="btn btn--outline" href="#projekte">Meine Projekte</a>
+      </div>
 
-        <div class="cv-col">
-          <h3>Ausbildung &amp; Zertifikate</h3>
-
-          <div class="cv-item">
-            <div class="cv-date">Nov 2023 – Heute</div>
-            <div class="cv-role">B.Sc. Informatik</div>
-            <div class="cv-org">IU Internationale Hochschule</div>
-            <p class="cv-desc">
-              OOP, Java, Web-Entwicklung, Algorithmen &amp; Datenstrukturen,
-              Requirements Engineering, industrielle Softwaretechnik.
-            </p>
+      <!-- Kategorie: Entwicklung -->
+      <div class="skill-group">
+        <h3 class="heading">Entwicklung</h3>
+        <div class="skill-list">
+          <div class="skill">
+            <!-- Swift-Logo ohne Rahmen, so groß wie eine Kachel (80 × 80 px) -->
+            <img class="skill__img" src="src/images/Swift.png" alt="" width="80" height="80">
+            <div class="tile-label">Swift</div>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-date">2023</div>
-            <div class="cv-role">IT-Prozessmanagement</div>
-            <div class="cv-org">FH Kufstein Tirol, zertifizierter Lehrgang</div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/swiftui.png" alt="" width="80" height="80">
+            <div class="tile-label">SwiftUI</div>
           </div>
-
-          <div class="cv-item">
-            <div class="cv-date">2020</div>
-            <div class="cv-role">Zertifizierter Apple-Softwareentwickler</div>
-            <div class="cv-org">ILS-Fernschule</div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/supabase.svg" alt="" width="80" height="80">
+            <div class="tile-label">Supabase</div>
           </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/java.png" alt="" width="80" height="80">
+            <div class="tile-label">Java &amp; JSF</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/html5.png" alt="" width="80" height="80">
+            <div class="tile-label">HTML5</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/css3.png" alt="" width="80" height="80">
+            <div class="tile-label">CSS</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/javascript_logo.png" alt="" width="80" height="80">
+            <div class="tile-label">JavaScript</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/vue.svg" alt="" width="80" height="80">
+            <div class="tile-label">Vue</div>
+          </div>
+        </div>
+      </div>
 
-          <div class="cv-item">
-            <div class="cv-date">Sep 2014 – Sep 2017</div>
-            <div class="cv-role">
-              B.A. Internationale Wirtschaft &amp; Management
-            </div>
-            <div class="cv-org">FH Kufstein Tirol</div>
-            <p class="cv-desc">
-              Finance, Strategic Management, Marketing, Controlling,
-              Wirtschaftsrecht, inkl. Erasmus-Austauschjahr an der Estonian
-              Business School in Tallinn.
-            </p>
+      <!-- Kategorie: Netzwerk & Admin -->
+      <div class="skill-group">
+        <h3 class="heading">Netzwerk &amp; Admin</h3>
+        <div class="skill-list">
+          <div class="skill">
+            <img class="skill__img" src="src/images/ubiquiti.svg" alt="" width="80" height="80">
+            <div class="tile-label">Ubiquiti</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/windows.svg" alt="" width="80" height="80">
+            <div class="tile-label">Windows Server</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/azure.png" alt="" width="80" height="80">
+            <div class="tile-label">Azure</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/microsoft-office.svg" alt="" width="80" height="80">
+            <div class="tile-label">Microsoft 365</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/intune.png" alt="" width="80" height="80">
+            <div class="tile-label">Intune</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/icon-active-directory.svg" alt="" width="80" height="80">
+            <div class="tile-label">Active Directory</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategorie: Werkzeuge & KI -->
+      <div class="skill-group">
+        <h3 class="heading">Werkzeuge &amp; KI</h3>
+        <div class="skill-list">
+          <div class="skill">
+            <img class="skill__img" src="src/images/Xcode_26_icon.png" alt="" width="80" height="80">
+            <div class="tile-label">Xcode</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/Visual_Studio_Code_1.35_icon.svg" alt="" width="80" height="80"> 
+            <div class="tile-label">VS Code</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/claude-ai.svg" alt="" width="80" height="80"> 
+            <div class="tile-label">Claude</div>
+          </div>
+          <div class="skill">
+            <img class="skill__img" src="src/images/icon-requirements-engineering.svg" alt="" width="80" height="80"> 
+            <div class="tile-label">Requirements Engineering</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Developer Skills -->
-    <section id="dev-skills">
-      <span class="tag">Programmierung</span>
-      <h2 class="section-title">Developer Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/Swift.png" alt="" /></div>
-          <div class="skill-name">Swift 5 &amp; SwiftUI</div>
-          <p class="skill-desc">
-            Native iOS-App-Entwicklung mit Swift 5 und SwiftUI. Eigenes Projekt:
-            Management-App für Kindertagesstätten mit Firebase-Backend (Auth,
-            Firestore).
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/html5.png" alt="" /></div>
-          <div class="skill-name">HTML5, CSS3 &amp; JavaScript</div>
-          <p class="skill-desc">
-            Strukturierung und Styling von Webseiten, responsive Layouts mit
-            Bootstrap. Grundkenntnisse in JavaScript für interaktive
-            Web-Anwendungen.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/java.png" alt="" /></div>
-          <div class="skill-name">Java &amp; JSF</div>
-          <p class="skill-desc">
-            Objektorientierte Programmierung mit Java im Rahmen des
-            Informatikstudiums. Entwicklung von Web-Anwendungen mit JavaServer
-            Faces.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/firebase.png" alt="" /></div>
-          <div class="skill-name">Firebase</div>
-          <p class="skill-desc">
-            Backend-as-a-Service für iOS-Apps: Authentication, Firestore
-            Database, Echtzeit-Synchronisation in eigenen App-Projekten.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/IDE.png" alt="" /></div>
-          <div class="skill-name">Xcode &amp; VS Code</div>
-          <p class="skill-desc">
-            Apple-Toolchain für iOS-Entwicklung: Debugging, Simulator, Signing.
-            VS Code für Web- und Java-Projekte mit Git-Integration.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon">📐</div>
-          <div class="skill-name">Requirements Engineering</div>
-          <p class="skill-desc">
-            Anforderungsanalyse und -dokumentation nach industriellen Standards.
-            Erfahrung aus Studium und Praxis bei der Einführung neuer
-            Softwarelösungen im Unternehmen.
-          </p>
-        </div>
+    <!-- ===== Kontakt ===== -->
+    <section id="kontakt" class="contact">
+      <div class="serif-label">kontakt</div>
+      <h2 class="heading">Lass uns sprechen.</h2>
+      <div class="contact__links">
+        <a class="btn btn--light" href="https://linkedin.com/in/fabian-meixner/">LinkedIn</a>
+        <!--
+        <span class="contact__email">[E-MAIL]</span>
+        -->
       </div>
     </section>
 
-    <!-- Netzwerk & Systemadministration -->
-    <section id="net-skills">
-      <span class="tag tag--infra">Infrastruktur</span>
-      <h2 class="section-title">Netzwerk &amp; Systemadministration</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/MS-AD.png" alt="" /></div>
-          <div class="skill-name">Microsoft Active Directory</div>
-          <p class="skill-desc">
-            Verwaltung von Benutzerkonten, Gruppen und Gruppenrichtlinien (GPOs)
-            in MS AD. Erfahrung aus dem täglichen Betrieb als IT Coordinator.
-          </p>
-        </div>
+  </main>
 
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/server.png" alt="" /></div>
-          <div class="skill-name">Windows Server 2019 &amp; 2022</div>
-          <p class="skill-desc">
-            Administration und Betrieb von Windows-Server-Umgebungen: Rollen,
-            Features, Updates, Troubleshooting und Sicherstellung des laufenden
-            Betriebs.
-          </p>
-        </div>
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <span>© 2026 Fabian Meixner · Mit ❤️ gebaut</span>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
 
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/azure.png" alt="" /></div>
-          <div class="skill-name">Azure AD &amp; Microsoft 365</div>
-          <p class="skill-desc">
-            Cloud-Identitäts- und Zugriffsmanagement mit Azure AD.
-            Administration der Microsoft-365-Umgebung inkl. Exchange Online,
-            Teams und SharePoint.
-          </p>
-        </div>
+</div>
 
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/intune.png" alt="" /></div>
-          <div class="skill-name">Endpoint Management (Intune)</div>
-          <p class="skill-desc">
-            Mobile Device Management und Geräterichtlinien mit Microsoft Intune.
-            Deployment, Compliance-Policies und App-Verwaltung für alle
-            Endgeräte im Unternehmen.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/support.png" alt="" /></div>
-          <div class="skill-name">IT-Support (1st–3rd Level)</div>
-          <p class="skill-desc">
-            Strukturierte Fehleranalyse und -behebung auf allen Support-Ebenen.
-            Koordination von Eskalationen, Mitarbeiterschulungen und
-            Dokumentation von IT-Prozessen.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-icon"><img src="src/rocket.png" alt="" /></div>
-          <div class="skill-name">Modern Workplace &amp; Digitalisierung</div>
-          <p class="skill-desc">
-            Einführung und Begleitung von Modern-Workplace-Lösungen. Evaluierung
-            und Implementierung neuer Software sowie Change Management bei der
-            digitalen Transformation.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kontakt -->
-    <section id="contact">
-      <span class="tag">Kontakt</span>
-      <h2 class="section-title">Lass uns verbinden</h2>
-      <p>
-        Du hast ein spannendes Projekt, eine Frage oder möchtest einfach
-        Netzwerken? Ich freue mich über eine Nachricht.
-      </p>
-      <div class="btn-group">
-        <a
-          href="https://www.linkedin.com/in/fabian-meixner/"
-          target="_blank"
-          rel="noopener"
-          class="btn btn--primary"
-        >
-          <img src="src/linkedin.png" alt="" />
-          Auf LinkedIn verbinden
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <ul>
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-        <p>© 2026 Fabian Meixner · Mit ❤️ gebaut</p>
-      </ul>
-    </footer>
-  </body>
+<!-- Slider-Logik -->
+<script src="js/slider.js"></script>
+<!-- Projekt-Galerien -->
+<script src="js/gallery.js"></script>
+</body>
 </html>

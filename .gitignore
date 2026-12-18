@@ -1,1 +1,24 @@
+# Interne Projektdateien (nicht veröffentlichen)
+DESIGN.md
+mockup.html
+
+# Betriebssystem
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren & Tools
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
+
+# Abhängigkeiten & Build (falls später npm o. Ä. dazukommt)
+node_modules/
+dist/
+
+# Logs & lokale Umgebungsvariablen
+*.log
+.env
+.env.*

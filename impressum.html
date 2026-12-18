@@ -1,48 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fabian Meixner – IT Coordinator &amp; iOS Developer</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum – Fabian Meixner</title>
+  <meta name="robots" content="noindex">
+
+  <!-- Eigene Styles -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-  <nav>
-    <div class="nav-logo">FM</div>
-    <ul class="nav-links">
-      <li><a href="index.html#about">Über mich</a></li>
-      <li><a href="index.html#cv">Lebenslauf</a></li>
-      <li><a href="index.html#dev-skills">Dev Skills</a></li>
-      <li><a href="index.html#net-skills">Netzwerk &amp; Admin</a></li>
-      <li><a href="index.html#contact">Kontakt</a></li>
-    </ul>
-  </nav>
 
-  <!-- Impressum Bereich-->
+<div class="container">
 
-  <section id="impressum">
-    <h2 class="section-title">Impressum</h2>
+  <!-- ===== Navigation ===== -->
+  <header class="site-header">
+    <a class="logo" href="index.html">Fabian Meixner</a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="index.html#about">Über mich</a>
+      <a href="index.html#projekte">Projekte</a>
+      <a href="index.html#cv">Lebenslauf</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="btn btn--dark" href="index.html#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main class="legal">
+    <div class="serif-label">rechtliches</div>
+    <h1 class="heading">Impressum</h1>
+
+    <h2 class="heading">Angaben gemäß § 5 DDG</h2>
     <p>
-        <h3>Angaben nach § 5 DDG</h3>
-        Fabian Meixner</br>
-        Am Brunnen 3</br>
-        85598 Baldham
+      Fabian Meixner<br>
+      Am Brunnen 3<br>
+      85598 Baldham<br>
+      Deutschland
     </p>
 
+    <h2 class="heading">Kontakt</h2>
     <p>
-        <h3>Kontakt</h3>
-        E-Mail: fabian.meixner93@gmx.de</br>
-        Webseite: fmeixner.de
+      E-Mail: fabian.meixner93@gmx.de<br>
     </p>
-  </section>
 
-  <footer>
-    <ul>
-      <li><a href="impressum.html">Impressum</a></li>
-      <li><a href="datenschutz.html">Datenschutz</a></li>
-      <p>© 2026 Fabian Meixner · Mit ❤️ gebaut</p> 
-    </ul>
+    <h2 class="heading">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>
+      Fabian Meixner<br>
+      Anschrift wie oben
+    </p>
+
+    <h2 class="heading">Haftung für Links</h2>
+    <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Sollten mir Rechtsverletzungen bekannt werden, entferne ich die betreffenden Links umgehend.</p>
+
+    <h2 class="heading">Marken und Logos</h2>
+    <p>Die auf dieser Website gezeigten Produktnamen und Logos (z. B. Swift, Azure, Microsoft 365) sind Marken ihrer jeweiligen Inhaber. Sie werden ausschließlich verwendet, um die Technologien zu benennen, mit denen ich arbeite.</p>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <span>© 2026 Fabian Meixner · Mit ❤️ gebaut</span>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html" aria-current="page">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
   </footer>
+
+</div>
+
 </body>
 </html>
