@@ -195,6 +195,20 @@ a:hover {
   font-weight: 800;
 }
 
+/* Linien-Icons als Inline-SVG (Pfeile, Schließen-X).
+   Nutzung: <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="…"/></svg>
+   Die Strichfarbe kommt per currentColor aus dem umgebenden Element. */
+.icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Bild-Platzhalter (bis echte Bilder geliefert werden) */
 .placeholder-img {
   display: flex;
@@ -354,6 +368,9 @@ a:hover {
 
 .tech__img {             /* Logo-Bild statt Kachel */
   display: block;         /* verhindert kleine Lücke unter dem Bild */
+  width: 104px;           /* so groß wie eine große Kachel */
+  height: 104px;
+  object-fit: contain;    /* nicht quadratische Logos werden nicht verzerrt */
   /* gleicher Schatten wie bei den großen Kacheln; drop-shadow folgt der Form des Logos */
   filter: drop-shadow(0 6px 0 rgba(42, 26, 22, .12));
 }
@@ -702,6 +719,9 @@ a:hover {
 
 .skill__img {             /* Logo-Bild statt Kachel */
   display: block;
+  width: 80px;            /* so groß wie eine kleine Kachel */
+  height: 80px;
+  object-fit: contain;
   margin: 0 auto;         /* mittig über der Beschriftung */
   /* gleicher Schatten wie bei den Kacheln; drop-shadow folgt den runden Ecken des Logos */
   filter: drop-shadow(0 5px 0 rgba(42, 26, 22, .12));
